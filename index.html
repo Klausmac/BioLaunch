@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioLaunch | Premium Custom Link-in-Bio Builder</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i data-lucide="rocket" class="logo-icon"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>BioLaunch</h1>
+                    <span>Self-Hosted Link-in-Bio</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+    <button class="nav-item active" data-tab="editor">
+        <i data-lucide="layout-grid"></i>
+        <span>Page Editor</span>
+    </button>
+    <button class="nav-item" data-tab="themes">
+        <i data-lucide="palette"></i>
+        <span>Themes & Styling</span>
+    </button>
+    <button class="nav-item" data-tab="seo">
+        <i data-lucide="search"></i>
+        <span>SEO & Metadata</span>
+    </button>
+    <button class="nav-item" data-tab="help">
+        <i data-lucide="book-open"></i>
+        <span>Help / Tutorial</span>
+    </button>
+</nav>
+
+            <div class="sidebar-footer">
+                <button id="btn-tour" class="btn btn-secondary btn-full" style="margin-bottom: 8px;">
+                    <i data-lucide="help-circle"></i>
+                    <span>App Tutorial Tour</span>
+                </button>
+                <button id="btn-welcome-trigger" class="btn btn-secondary btn-full" style="margin-bottom: 8px;">
+                    <i data-lucide="info"></i>
+                    <span>What is BioLaunch?</span>
+                </button>
+                <button id="btn-export-top" class="btn btn-primary btn-full">
+                    <i data-lucide="download"></i>
+                    <span>Export Website</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h2 id="current-tab-title">Page Editor</h2>
+                    <p id="current-tab-desc">Customize your profile layout, information, and links.</p>
+                </div>
+                <div class="top-actions">
+                    <button id="btn-reset" class="btn btn-secondary">
+                        <i data-lucide="rotate-ccw"></i>
+                        <span>Reset Draft</span>
+                    </button>
+                    <button id="btn-export" class="btn btn-primary">
+                        <i data-lucide="download"></i>
+                        <span>Export Single-File Page</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Workspace: Panel Editor (Left) & Mobile Preview (Right) -->
+            <div class="workspace">
+                <!-- Config Panel -->
+                <div class="config-panel">
+                    <!-- TAB: EDITOR -->
+                    <section id="tab-editor" class="tab-content active">
+                        <!-- Profile Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <i data-lucide="user" class="header-icon"></i>
+                                <h3>Profile Information</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="profile-edit-grid">
+                                    <div class="avatar-selector-container">
+                                        <div class="avatar-preview-wrapper" onclick="document.getElementById('profile-avatar-file').click()" title="Click to upload image">
+                                            <img id="profile-avatar-preview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Avatar Preview">
+                                            <div class="avatar-overlay">
+                                                <i data-lucide="camera"></i>
+                                            </div>
+                                        </div>
+                                        <div class="avatar-options">
+                                            <input type="file" id="profile-avatar-file" accept="image/*" style="display: none;">
+                                            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('profile-avatar-file').click()" style="margin-bottom: 8px;">
+                                                <i data-lucide="upload"></i>
+                                                <span>Upload Picture</span>
+                                            </button>
+                                            <input type="text" id="profile-avatar-url" placeholder="Or paste image URL..." value="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80">
+                                            <span class="input-hint">Select a local photo file or paste an image web link.</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-name">Display Name</label>
+                                        <input type="text" id="profile-name" placeholder="Your Name or Brand" value="Jane Doe">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-bio">Short Bio</label>
+                                        <textarea id="profile-bio" rows="2" placeholder="Tell your audience about yourself...">Digital Creator & Developer. Sharing resources and links to my latest work.</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Links Manager Card -->
+                        <div class="card">
+                            <div class="card-header justify-between">
+                                <div class="header-title">
+                                    <i data-lucide="link" class="header-icon"></i>
+                                    <h3>Manage Links</h3>
+                                </div>
+                                <button id="btn-add-link" class="btn btn-sm btn-accent">
+                                    <i data-lucide="plus"></i>
+                                    <span>Add Link</span>
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div id="links-container" class="links-list">
+                                    <!-- Links dynamically inserted here -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB: THEMES -->
+                    <section id="tab-themes" class="tab-content">
+                        <div class="card">
+                            <div class="card-header">
+                                <i data-lucide="paint-bucket" class="header-icon"></i>
+                                <h3>Select a Design Theme</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="section-desc">Instantly style your page with zero custom code. Hover over any design to see dynamic effects.</p>
+                                <div id="themes-grid" class="themes-grid">
+                                    <!-- Themes inserted here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <i data-lucide="sliders" class="header-icon"></i>
+                                <h3>Custom Aesthetics Override</h3>
+                            </div>
+                            <div class="card-body custom-aesthetics">
+                                <div class="custom-styles-grid">
+                                    <div class="form-group">
+                                        <label for="custom-bg-color">Background Gradient Start</label>
+                                        <div class="color-picker-wrapper">
+                                            <input type="color" id="custom-bg-color" value="#0f172a">
+                                            <input type="text" id="custom-bg-text" value="#0f172a" class="color-text-input">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="custom-bg-end">Background Gradient End</label>
+                                        <div class="color-picker-wrapper">
+                                            <input type="color" id="custom-bg-end" value="#1e1b4b">
+                                            <input type="text" id="custom-bg-end-text" value="#1e1b4b" class="color-text-input">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="custom-accent-color">Accent Buttons Color</label>
+                                        <div class="color-picker-wrapper">
+                                            <input type="color" id="custom-accent-color" value="#6366f1">
+                                            <input type="text" id="custom-accent-text" value="#6366f1" class="color-text-input">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="custom-text-color">Primary Text Color</label>
+                                        <div class="color-picker-wrapper">
+                                            <input type="color" id="custom-text-color" value="#ffffff">
+                                            <input type="text" id="custom-text-text" value="#ffffff" class="color-text-input">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="custom-btn-style">Button Border Radius</label>
+                                        <select id="custom-btn-style">
+                                            <option value="0px">Sharp Square (0px)</option>
+                                            <option value="8px">Rounded Soft (8px)</option>
+                                            <option value="16px" selected>Pill Rounded (16px)</option>
+                                            <option value="30px">Full Capsule (30px)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="custom-glassmorphism">Glassmorphism Blur Strength</label>
+                                        <select id="custom-glassmorphism">
+                                            <option value="none">None (Solid Color)</option>
+                                            <option value="4px">Subtle Blur (4px)</option>
+                                            <option value="12px" selected>High Blur (12px)</option>
+                                            <option value="24px">Super Heavy (24px)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB: HELP -->
+                    <section id="tab-help" class="tab-content">
+                        <div class="card">
+                            <div class="card-header">
+                                <i data-lucide="book-open" class="header-icon"></i>
+                                <h3>How to Use BioLaunch</h3>
+                            </div>
+                            <div class="card-body">
+                                <ol class="tutorial-steps">
+                                    <li><strong>Set your profile:</strong> Upload a photo, add your name and a short bio.</li>
+                                    <li><strong>Add links:</strong> Click "Add Link" to create cards for your social profiles, storefronts, or any URL.</li>
+                                    <li><strong>Customize design:</strong> Choose a theme or tweak colors, button radius and glass‑morphism effects.</li>
+                                    <li><strong>Preview:</strong> The right‑hand mobile preview updates instantly as you edit.</li>
+                                    <li><strong>Export:</strong> Click "Export Website" to download a single‑file <code>index.html</code> you can host anywhere.</li>
+                                </ol>
+                                <p class="note">You can always come back to modify your links or design. Your changes are saved locally in your browser.</p>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <!-- TAB: SEO -->
+                    <section id="tab-seo" class="tab-content">
+                        <!-- SEO Alert -->
+                        <div class="alert alert-success">
+                            <i data-lucide="shield-check" class="alert-icon"></i>
+                            <div class="alert-message">
+                                <strong>SEO Optimization Ready:</strong>
+                                Unlike third-party link aggregators, these meta values are written directly into your webpage's header. Search crawlers will parse your landing page as part of your main site's crawl map.
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <i data-lucide="search" class="header-icon"></i>
+                                <h3>Search Engine Optimization (SEO)</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="seo-title">SEO Page Title</label>
+                                    <input type="text" id="seo-title" placeholder="e.g. Jane Doe - Links & Social Channels" value="Jane Doe - Creative Links & Social Profiles">
+                                    <span class="input-hint">Appears in search results and browser tab titles. Recommendation: Under 60 characters.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="seo-description">Meta Description</label>
+                                    <textarea id="seo-description" rows="3" placeholder="Describe your link collection page...">Connect with Jane Doe across various platforms. Discover my latest designs, portfolio items, YouTube videos, and projects.</textarea>
+                                    <span class="input-hint">Search engines display this block underneath your page title. Keep it under 160 characters.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="seo-keywords">Meta Keywords (Comma separated)</label>
+                                    <input type="text" id="seo-keywords" placeholder="design, bio, links, developer, jane doe" value="creativity, portfolio, social media, links, bio">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <i data-lucide="share-2" class="header-icon"></i>
+                                <h3>Social Sharing Metadata (Open Graph)</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="section-desc">Controls how your link looks when shared on WhatsApp, Facebook, iMessage, and X.</p>
+                                <div class="form-group">
+                                    <label for="og-image-url">OpenGraph Banner Image URL</label>
+                                    <input type="text" id="og-image-url" placeholder="https://yoursite.com/social-preview.jpg" value="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80">
+                                    <span class="input-hint">Paste an image link. This thumbnail shows up when people share your bio link.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Live Preview Panel (Right) -->
+                <div class="preview-panel">
+                    <div class="preview-sticky">
+                        <div class="preview-header">
+                            <span class="badge"><i data-lucide="eye" class="badge-icon"></i> Live Mobile Preview</span>
+                        </div>
+                        <div class="phone-frame">
+                            <div class="phone-screen">
+                                <iframe id="mobile-preview-iframe" title="Live Preview Screen"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Export Modal Dialog -->
+    <div id="export-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-title">
+                    <i data-lucide="file-check" class="modal-icon"></i>
+                    <h2>Export Completed Successfully!</h2>
+                </div>
+                <button class="btn-close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Your single-file, zero-dependency, ultra-fast website bundle is compiled and ready to download. Simply click download, save it as <strong><code>index.html</code></strong>, and host it anywhere!</p>
+                
+                <div class="hosting-options">
+                    <h3>Where can I upload this for FREE?</h3>
+                    <div class="options-grid">
+                        <div class="option-card">
+                            <i data-lucide="github"></i>
+                            <h4>GitHub Pages</h4>
+                            <p>Upload your file to a repository and enable Pages in settings.</p>
+                        </div>
+                        <div class="option-card">
+                            <i data-lucide="globe"></i>
+                            <h4>Vercel or Netlify</h4>
+                            <p>Drop the index.html directly into their deploy dashboard.</p>
+                        </div>
+                        <div class="option-card">
+                            <i data-lucide="server"></i>
+                            <h4>Your Domain</h4>
+                            <p>Drop it into your `/links` or `/bio` folder on your server via FTP.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-export-preview-header justify-between">
+                    <span>Generated File Content Summary:</span>
+                    <span class="file-size-badge" id="export-file-size">14.2 KB</span>
+                </div>
+                <pre class="code-editor-preview"><code id="code-snippet-preview">Loading code...</code></pre>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary btn-close-modal">Dismiss</button>
+                <button id="btn-download-file" class="btn btn-primary">
+                    <i data-lucide="download-cloud"></i>
+                    <span>Download index.html</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Link Modal Dialog -->
+    <div id="link-modal" class="modal-overlay">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <div class="modal-header-title">
+                    <i data-lucide="plus-circle" class="modal-icon"></i>
+                    <h2 id="link-modal-title">Create New Link</h2>
+                </div>
+                <button class="btn-close-link-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-link-index" value="">
+                <div class="form-group">
+                    <label for="modal-link-title">Link Title</label>
+                    <input type="text" id="modal-link-title" placeholder="e.g. My YouTube Channel" value="">
+                </div>
+                <div class="form-group">
+                    <label for="modal-link-url">URL Address</label>
+                    <input type="url" id="modal-link-url" placeholder="https://youtube.com/..." value="">
+                </div>
+                <div class="form-group">
+                    <label>Choose Platform Icon</label>
+                    <div class="icon-picker-grid" id="icon-selector-grid">
+                        <!-- Dynamic icons -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary btn-close-link-modal">Cancel</button>
+                <button id="btn-save-link" class="btn btn-primary">Save Link</button>
+            </div>
+        </div>
+    </div>
+
+    <! </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
